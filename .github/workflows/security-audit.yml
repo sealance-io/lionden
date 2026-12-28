@@ -97,7 +97,7 @@ jobs:
       # to code scanning is gated on visibility — it needs GitHub Advanced Security on a
       # private repo, so on a private repo without it zizmor runs for its exit code only.
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           persona: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'auditor' || 'pedantic' }}
           min-severity: medium
@@ -108,7 +108,7 @@ jobs:
       # Inline PR annotations (no SARIF upload — safe on private repos).
       - name: Annotate PR
         if: github.event_name == 'pull_request'
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           persona: pedantic
           min-severity: medium
